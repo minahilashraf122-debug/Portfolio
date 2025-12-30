@@ -1,0 +1,244 @@
+/* ===== Reset & base ===== */
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: #1E1E1E; /* deep charcoal */
+  color: #EAEAEA;            /* soft light gray text */
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  margin: 0;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main content container */
+.container {
+  flex: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  padding-bottom: 100px; /* space so fixed footer doesn't overlap */
+}
+
+/* Section headings */
+h2 {
+  color: #3A7BD5; /* royal blue accent */
+  margin-top: 0;
+}
+
+/* ===== Header with subtle glow ===== */
+header {
+  background-color: #111111;
+  padding: 16px 12px;
+  text-align: center;
+  border-bottom: 1px solid #2A2A2A;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  color: #3A7BD5; /* royal blue */
+  text-shadow:
+    0 0 6px rgba(58, 123, 213, 0.6),
+    0 0 12px rgba(58, 123, 213, 0.4);
+  font-size: 2.3em;
+}
+
+/* Navigation */
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #EAEAEA;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: color 0.25s ease, text-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+nav ul li a:hover {
+  color: #3A7BD5;
+  text-shadow: 0 0 10px rgba(58, 123, 213, 0.6);
+  background-color: rgba(58, 123, 213, 0.1);
+}
+
+/* ===== Fixed footer ===== */
+footer {
+  background-color: #222222;
+  color: #EAEAEA;
+  text-align: center;
+  padding: 12px;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 1000;
+  border-top: 1px solid #333333;
+}
+
+/* ===== Home hero section ===== */
+.home-hero {
+  display: flex;
+  flex-wrap: wrap;          /* responsive */
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.home-text {
+  flex: 1;
+  min-width: 280px;
+}
+
+.home-text h2 {
+  color: #3A7BD5;
+  margin-top: 0;
+}
+
+.home-text p {
+  font-size: 1.1em;
+  color: #CCCCCC;
+}
+
+.home-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.home-image img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 50%;       /* circle shape */
+  border: 4px solid #3A7BD5; /* royal blue border */
+  box-shadow: 0 0 20px rgba(58, 123, 213, 0.6);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.home-image img:hover {
+  transform: translateY(-10px); /* gliding effect */
+  box-shadow: 0 0 30px rgba(58, 123, 213, 0.8);
+}
+
+/* ===== Shared grids for cards ===== */
+.skills-grid,
+.works-grid,
+.reachout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+/* ===== Shared card style with gliding hover ===== */
+.card {
+  background-color: #2A2A2A;       /* dark card */
+  border: 2px solid #3A7BD5;       /* royal blue border */
+  border-radius: 12px;
+  padding: 20px;
+  color: #EAEAEA;
+  text-align: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  will-change: transform, box-shadow;
+}
+
+.card:hover {
+  transform: translateY(-10px);    /* gliding effect */
+  box-shadow: 0 0 24px rgba(58, 123, 213, 0.7); /* blue glow */
+  border-color: #5FA8F5;           /* lighter blue on hover */
+}
+
+.card h3 {
+  margin: 0 0 10px;
+  color: #3A7BD5;
+}
+
+.card p {
+  margin: 0;
+  color: #CCCCCC;
+  font-size: 0.95em;
+}
+
+/* Optional icon + title alignment inside cards */
+.card .title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ===== Contact form styled as a card ===== */
+.contact-form {
+  background-color: #2A2A2A;
+  border: 2px solid #3A7BD5;
+  border-radius: 12px;
+  padding: 20px;
+  color: #EAEAEA;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  will-change: transform, box-shadow;
+}
+
+.contact-form:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 24px rgba(58, 123, 213, 0.7);
+  border-color: #5FA8F5;
+}
+
+.contact-form h3 {
+  margin: 0 0 12px;
+  color: #3A7BD5;
+}
+
+.contact-form label {
+  display: block;
+  margin-top: 10px;
+  color: #3A7BD5;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: none;
+  background-color: #1A1A1A;
+  color: #FFFFFF;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #999999;
+}
+
+.contact-form button {
+  margin-top: 8px;
+  padding: 10px 18px;
+  background-color: #3A7BD5;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-form button:hover {
+  background-color: #5FA8F5;
+  box-shadow: 0 0 15px rgba(58, 123, 213, 0.8);
+}
+
+/* ===== About timeline accent
